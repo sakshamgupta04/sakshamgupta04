@@ -71,7 +71,6 @@ skills:
         - { name: "C++", level: null }
         - { name: "Java", level: null }
         - { name: "JavaScript", level: null }
-        - { name: "TypeScript", level: null }
         - { name: "SQL", level: null }
     - name: "Frontend"
       items:
