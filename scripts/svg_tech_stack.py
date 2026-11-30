@@ -114,15 +114,14 @@ CATEGORIES = [
         "desc": "Programming, algorithms, and application logic.",
         "techs": [
             ("Python", 82),
-            ("TypeScript", 100),
             ("JavaScript", 98),
             ("C++", 66),
             ("Java", 70),
             ("SQL", 64),
         ],
         "m_rows": [
-            [("Python", 82), ("TypeScript", 98), ("JavaScript", 98)],
-            [("C++", 66), ("Java", 70), ("SQL", 64)],
+            [("Python", 82), ("JavaScript", 98), ("C++", 66)],
+            [("Java", 70), ("SQL", 64)],
         ],
     },
     {
