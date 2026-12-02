@@ -86,11 +86,6 @@
     <g transform="translate(8, 7)"><circle cx="8" cy="4.5" r="3" fill="none" stroke="#E83E3E" stroke-width="1.8"/><circle cx="4.5" cy="11.5" r="3" fill="none" stroke="#5C3EE8" stroke-width="1.8"/><circle cx="11.5" cy="11.5" r="3" fill="none" stroke="#3EE85C" stroke-width="1.8"/></g>
     <text x="30" y="19" class="txt-badge" fill="#0F172A">OpenCV</text>
   </g>
-  <g transform="translate(776, 150)">
-    <rect width="84" height="30" rx="15" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-    <g transform="translate(8, 7)"><path d="M8 0c0 4.4-3.6 8-8 8 4.4 0 8 3.6 8 8 0-4.4 3.6-8 8-8-4.4 0-8-3.6-8-8z" fill="url(#geminiGrad)"/></g>
-    <text x="30" y="19" class="txt-badge" fill="#0F172A">Gemini</text>
-  </g>
   <line x1="20" y1="198" x2="860" y2="198" stroke="#E2E8F0" stroke-width="1"/>
   <g transform="translate(24, 213)"><rect width="36" height="36" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><path d="M23 20h-9a4.5 4.5 0 01-1-8.9 6 6 0 0111.5-1.1A4.5 4.5 0 0123 20z" fill="none" stroke="#38BDF8" stroke-width="1.8"/></g>
   <rect x="72" y="211" width="3" height="38" rx="1.5" fill="#38BDF8"/>
