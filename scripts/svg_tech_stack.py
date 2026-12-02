@@ -151,11 +151,10 @@ CATEGORIES = [
             ("TensorFlow", 106),
             ("Scikit-learn", 104),
             ("OpenCV", 88),
-            ("Gemini", 84),
         ],
         "m_rows": [
             [("PyTorch", 88), ("TensorFlow", 104), ("OpenCV", 86)],
-            [("Scikit-learn", 104), ("Gemini", 84)],
+            [("Scikit-learn", 104)],
         ],
     },
     {
