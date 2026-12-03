@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-02T13:51:23Z",
+  "fetched_at": "2026-12-03T18:08:21Z",
   "languages": {
     "Python": 735638,
     "HTML": 79862,
@@ -19,34 +19,34 @@
   },
   "recent_activity": [
     {
+      "description": "Pushed `189fb42` to `sakshamgupta04/sakshamgupta04` (`profile/remove-gemini`)",
+      "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/189fb420b84bb9198369d5c74075221715bf41a9",
+      "relative_time": "1d ago",
+      "absolute_time": "2026-12-02 04:58:29"
+    },
+    {
       "description": "Merged PR #33 in `sakshamgupta04/sakshamgupta04`: ",
       "url": "https://github.com/sakshamgupta04/sakshamgupta04",
-      "relative_time": "8h ago",
+      "relative_time": "1d ago",
       "absolute_time": "2026-12-02 05:00:13"
     },
     {
       "description": "Opened PR #33 in `sakshamgupta04/sakshamgupta04`: ",
       "url": "https://github.com/sakshamgupta04/sakshamgupta04",
-      "relative_time": "8h ago",
+      "relative_time": "1d ago",
       "absolute_time": "2026-12-02 04:58:48"
     },
     {
       "description": "Pushed `20634b3` to `sakshamgupta04/sakshamgupta04` (`profile/remove-typescript`)",
       "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/20634b3772887fe02d1e95753b1eb06334d4d1fd",
-      "relative_time": "1d ago",
+      "relative_time": "2d ago",
       "absolute_time": "2026-11-30 18:40:55"
     },
     {
       "description": "Pushed `6b8e98f` to `sakshamgupta04/sakshamgupta04` (`profile/remove-typescript`)",
       "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/6b8e98feb235e89daf6a75c92b60c8752816f5a7",
-      "relative_time": "1d ago",
+      "relative_time": "2d ago",
       "absolute_time": "2026-11-30 18:40:51"
-    },
-    {
-      "description": "Merged PR #32 in `sakshamgupta04/sakshamgupta04`: ",
-      "url": "https://github.com/sakshamgupta04/sakshamgupta04",
-      "relative_time": "1d ago",
-      "absolute_time": "2026-11-30 18:42:39"
     }
   ],
   "github_stats": {
