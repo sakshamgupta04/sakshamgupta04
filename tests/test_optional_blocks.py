@@ -267,9 +267,8 @@ def test_stats_card_rendered_when_enabled_with_data() -> None:
 
     assert "GitHub Statistics" in rendered
     assert "streak-stats.demolab.com" in rendered
-    assert "<h3>Top languages</h3>" in rendered
-    assert "<strong>15</strong> public non-fork repositories" in rendered
-    assert "<strong>42</strong> stars" in rendered
+    assert "assets/stats-overview-light.svg" in rendered
+    assert "assets/stats-languages-dark.svg" in rendered
     assert "github-readme-stats.vercel.app" not in rendered
     assert "background=00000000" in rendered
     assert "Contribution Activity" not in rendered
