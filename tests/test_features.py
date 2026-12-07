@@ -7,6 +7,7 @@ from pathlib import Path
 from scripts.build_readme import render_readme
 from scripts.helpers import write_step_summary
 from scripts.schema import validate_profile_dict
+from scripts.svg_stats import render_stats
 
 
 def test_snake_hidden_by_default() -> None:
@@ -103,8 +104,8 @@ def test_native_statistics_and_streak_card() -> None:
     assert "theme=transparent" in output
     assert "timezone=Asia/Kolkata" in output
     assert "cache_seconds=3600" in output
-    assert "<strong>10</strong> public non-fork repositories" in output
-    assert "<strong>Python</strong> · 75.0%" in output
+    assert "assets/stats-overview-dark.svg" in output
+    assert "assets/stats-languages-light.svg" in output
     assert "github-readme-stats.vercel.app" not in output
 
 
@@ -115,3 +116,15 @@ def test_contact_separators_are_not_double_escaped() -> None:
     })
     output = render_readme(profile, Path("templates"), "README.md.j2")
     assert "[🌐 **Portfolio**](https://example.com) • [🐙 **GitHub**]" in output
+
+
+def test_local_statistics_values_and_escaping() -> None:
+    data = {"github_stats": {"public_repos": 23, "total_stars": 0},
+            "languages": {"Python": 750, "C++": 250, "<script>": 1}}
+    overview = render_stats(data, "dark")
+    languages = render_stats(data, "light", True)
+    assert ">23</text>" in overview
+    assert ">0</text>" in overview
+    assert "Python 74.9%" in languages
+    assert "&lt;script&gt;" in languages
+    assert "<script>" not in languages
