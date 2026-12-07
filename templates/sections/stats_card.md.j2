@@ -1,27 +1,16 @@
 {% if profile.features.stats_card and has(github_stats) and (has(github_stats.public_repos) or has(github_stats.total_stars)) %}
 ## 📊 GitHub Statistics <a id="github-stats"></a>
 
-<table width="100%">
+<table align="center" width="100%">
   <tr>
-    <td width="50%" valign="top">
-      <h3>Public repository overview</h3>
-      <p>📦 <strong>{{ github_stats.public_repos }}</strong> public non-fork repositories</p>
-      <p>⭐ <strong>{{ github_stats.total_stars }}</strong> stars across these repositories</p>
+{% for kind, alt in [('overview', 'GitHub repository statistics'), ('languages', 'Most used programming languages')] %}
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/stats-{{ kind }}-dark.svg" />
+        <img src="assets/stats-{{ kind }}-light.svg" alt="{{ alt }}" width="440" />
+      </picture>
     </td>
-    <td width="50%" valign="top">
-      <h3>Top languages</h3>
-{% if languages %}
-{% set total = languages.values() | sum %}
-{% if total > 0 %}
-{% for name, count in (languages | dictsort(by='value', reverse=true))[:6] %}
-      <p><strong>{{ name }}</strong> · {{ '%.1f' | format(count * 100 / total) }}%</p>
 {% endfor %}
-      <sub>Share of detected code bytes in public non-fork repositories.</sub>
-{% endif %}
-{% else %}
-      <p>Language data unavailable.</p>
-{% endif %}
-    </td>
   </tr>
 </table>
 
