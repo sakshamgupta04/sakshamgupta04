@@ -97,22 +97,19 @@ I'm **Saksham Gupta**, a Computer Science and Engineering graduate from **Model 
 
 ## 📊 GitHub Statistics <a id="github-stats"></a>
 
-<table width="100%">
+<table align="center" width="100%">
   <tr>
-    <td width="50%" valign="top">
-      <h3>Public repository overview</h3>
-      <p>📦 <strong>23</strong> public non-fork repositories</p>
-      <p>⭐ <strong>0</strong> stars across these repositories</p>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/stats-overview-dark.svg" />
+        <img src="assets/stats-overview-light.svg" alt="GitHub repository statistics" width="440" />
+      </picture>
     </td>
-    <td width="50%" valign="top">
-      <h3>Top languages</h3>
-      <p><strong>Jupyter Notebook</strong> · 89.3%</p>
-      <p><strong>Python</strong> · 4.3%</p>
-      <p><strong>TypeScript</strong> · 1.7%</p>
-      <p><strong>C++</strong> · 1.5%</p>
-      <p><strong>JavaScript</strong> · 1.4%</p>
-      <p><strong>C</strong> · 0.6%</p>
-      <sub>Share of detected code bytes in public non-fork repositories.</sub>
+    <td width="50%" align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/stats-languages-dark.svg" />
+        <img src="assets/stats-languages-light.svg" alt="Most used programming languages" width="440" />
+      </picture>
     </td>
   </tr>
 </table>
