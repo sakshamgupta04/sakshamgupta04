@@ -97,28 +97,30 @@ I'm **Saksham Gupta**, a Computer Science and Engineering graduate from **Model 
 
 ## 📊 GitHub Statistics <a id="github-stats"></a>
 
-<!-- Transparent cards inherit the viewer's GitHub theme; no solid panels. -->
-<table align="center">
+<table width="100%">
   <tr>
-    <td width="55%" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=sakshamgupta04&amp;show_icons=true&amp;include_all_commits=false&amp;count_private=false&amp;theme=transparent&amp;bg_color=00000000&amp;hide_border=true&amp;title_color=79A8FF&amp;text_color=57D9D0&amp;icon_color=C792EA&amp;rank_icon=default&amp;cache_seconds=86400" />
-        <img src="https://github-readme-stats.vercel.app/api?username=sakshamgupta04&amp;show_icons=true&amp;include_all_commits=false&amp;count_private=false&amp;theme=transparent&amp;bg_color=00000000&amp;hide_border=true&amp;title_color=275DAD&amp;text_color=087E8B&amp;icon_color=9B4DCA&amp;rank_icon=default&amp;cache_seconds=86400" alt="GitHub statistics for sakshamgupta04" width="495" />
-      </picture>
+    <td width="50%" valign="top">
+      <h3>Public repository overview</h3>
+      <p>📦 <strong>23</strong> public non-fork repositories</p>
+      <p>⭐ <strong>0</strong> stars across these repositories</p>
     </td>
-    <td width="45%" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=sakshamgupta04&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79A8FF&amp;text_color=57D9D0&amp;cache_seconds=3600&amp;refresh=2026120707" />
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sakshamgupta04&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=275DAD&amp;text_color=087E8B&amp;cache_seconds=3600&amp;refresh=2026120707" alt="Most used programming languages across public repositories for sakshamgupta04" width="380" />
-      </picture>
+    <td width="50%" valign="top">
+      <h3>Top languages</h3>
+      <p><strong>Jupyter Notebook</strong> · 89.3%</p>
+      <p><strong>Python</strong> · 4.3%</p>
+      <p><strong>TypeScript</strong> · 1.7%</p>
+      <p><strong>C++</strong> · 1.5%</p>
+      <p><strong>JavaScript</strong> · 1.4%</p>
+      <p><strong>C</strong> · 0.6%</p>
+      <sub>Share of detected code bytes in public non-fork repositories.</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=sakshamgupta04&amp;theme=transparent&amp;background=00000000&amp;hide_border=true&amp;ring=79A8FF&amp;fire=F59E72&amp;currStreakNum=C792EA&amp;sideNums=79A8FF&amp;currStreakLabel=57D9D0&amp;sideLabels=57D9D0&amp;dates=9CA3AF&amp;timezone=Asia/Kolkata&amp;cache_seconds=3600&amp;refresh=2026120707" />
-    <img src="https://streak-stats.demolab.com/?user=sakshamgupta04&amp;theme=transparent&amp;background=00000000&amp;hide_border=true&amp;ring=275DAD&amp;fire=E87942&amp;currStreakNum=9B4DCA&amp;sideNums=275DAD&amp;currStreakLabel=087E8B&amp;sideLabels=087E8B&amp;dates=6B7280&amp;timezone=Asia/Kolkata&amp;cache_seconds=3600&amp;refresh=2026120707" alt="GitHub contribution streak statistics for sakshamgupta04" width="620" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=sakshamgupta04&amp;theme=transparent&amp;background=00000000&amp;hide_border=true&amp;ring=79A8FF&amp;fire=F59E72&amp;currStreakNum=C792EA&amp;sideNums=79A8FF&amp;currStreakLabel=57D9D0&amp;sideLabels=57D9D0&amp;dates=9CA3AF&amp;timezone=Asia/Kolkata&amp;cache_seconds=3600&amp;refresh=2026120718" />
+    <img src="https://streak-stats.demolab.com/?user=sakshamgupta04&amp;theme=transparent&amp;background=00000000&amp;hide_border=true&amp;ring=275DAD&amp;fire=E87942&amp;currStreakNum=9B4DCA&amp;sideNums=275DAD&amp;currStreakLabel=087E8B&amp;sideLabels=087E8B&amp;dates=6B7280&amp;timezone=Asia/Kolkata&amp;cache_seconds=3600&amp;refresh=2026120718" alt="GitHub contribution streak statistics for sakshamgupta04" width="620" />
   </picture>
 </p>
 
@@ -168,7 +170,7 @@ I'm actively looking for software engineering, AI/ML, and full-stack development
 
 <div align="center" markdown="1">
 
-[🌐 **Portfolio**](https://sakshamsgupta-portfolio.vercel.app/) &amp;nbsp;&amp;nbsp;•&amp;nbsp;&amp;nbsp; [✉️ **Email**](mailto:work.saksham04@gmail.com) &amp;nbsp;&amp;nbsp;•&amp;nbsp;&amp;nbsp; [💼 **LinkedIn**](https://www.linkedin.com/in/saksham-gupta-458486294/) &amp;nbsp;&amp;nbsp;•&amp;nbsp;&amp;nbsp; [🐙 **GitHub**](https://github.com/sakshamgupta04) &amp;nbsp;&amp;nbsp;•&amp;nbsp;&amp;nbsp; [🧩 **LeetCode**](https://leetcode.com/u/wupNOxI7hc/) &amp;nbsp;&amp;nbsp;•&amp;nbsp;&amp;nbsp; [📄 **Resume**](https://sakshamsgupta-portfolio.vercel.app/Saksham_Gupta_Resume.pdf)
+[🌐 **Portfolio**](https://sakshamsgupta-portfolio.vercel.app/) • [✉️ **Email**](mailto:work.saksham04@gmail.com) • [💼 **LinkedIn**](https://www.linkedin.com/in/saksham-gupta-458486294/) • [🐙 **GitHub**](https://github.com/sakshamgupta04) • [🧩 **LeetCode**](https://leetcode.com/u/wupNOxI7hc/) • [📄 **Resume**](https://sakshamsgupta-portfolio.vercel.app/Saksham_Gupta_Resume.pdf)
 
 </div>
 
