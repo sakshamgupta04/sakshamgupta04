@@ -31,6 +31,7 @@ from scripts.mermaid_generator import generate_mermaid_skill_map
 from scripts.schema import Profile, ProfileValidationError, validate_profile_dict
 from scripts.svg_certifications import write_certification_svgs
 from scripts.svg_hero import write_hero_svgs
+from scripts.svg_stats import write_stats_svgs
 from scripts.svg_tech_stack import write_tech_stack_svgs
 
 MAX_README_BYTES = 100 * 1024  # 100 KB limit per project rules
@@ -168,6 +169,7 @@ def build(
         cache_path=cache_path,
     )
     enrich_external_feeds(profile, dynamic_data, offline=offline, cache_path=cache_path)
+    write_stats_svgs(dynamic_data, assets_dir)
 
     rendered = render_readme(
         profile=profile,
