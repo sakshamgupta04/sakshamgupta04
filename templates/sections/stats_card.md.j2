@@ -1,20 +1,26 @@
 {% if profile.features.stats_card and has(github_stats) and (has(github_stats.public_repos) or has(github_stats.total_stars)) %}
 ## 📊 GitHub Statistics <a id="github-stats"></a>
 
-<!-- Transparent cards inherit the viewer's GitHub theme; no solid panels. -->
-<table align="center">
+<table width="100%">
   <tr>
-    <td width="55%" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username={{ profile.identity.handle }}&amp;show_icons=true&amp;include_all_commits=false&amp;count_private=false&amp;theme=transparent&amp;bg_color=00000000&amp;hide_border=true&amp;title_color=79A8FF&amp;text_color=57D9D0&amp;icon_color=C792EA&amp;rank_icon=default&amp;cache_seconds=86400" />
-        <img src="https://github-readme-stats.vercel.app/api?username={{ profile.identity.handle }}&amp;show_icons=true&amp;include_all_commits=false&amp;count_private=false&amp;theme=transparent&amp;bg_color=00000000&amp;hide_border=true&amp;title_color=275DAD&amp;text_color=087E8B&amp;icon_color=9B4DCA&amp;rank_icon=default&amp;cache_seconds=86400" alt="GitHub statistics for {{ profile.identity.handle }}" width="495" />
-      </picture>
+    <td width="50%" valign="top">
+      <h3>Public repository overview</h3>
+      <p>📦 <strong>{{ github_stats.public_repos }}</strong> public non-fork repositories</p>
+      <p>⭐ <strong>{{ github_stats.total_stars }}</strong> stars across these repositories</p>
     </td>
-    <td width="45%" align="center" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username={{ profile.identity.handle }}&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79A8FF&amp;text_color=57D9D0&amp;cache_seconds=3600&amp;refresh={{ stats_refresh_key }}" />
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username={{ profile.identity.handle }}&amp;layout=compact&amp;langs_count=8&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=275DAD&amp;text_color=087E8B&amp;cache_seconds=3600&amp;refresh={{ stats_refresh_key }}" alt="Most used programming languages across public repositories for {{ profile.identity.handle }}" width="380" />
-      </picture>
+    <td width="50%" valign="top">
+      <h3>Top languages</h3>
+{% if languages %}
+{% set total = languages.values() | sum %}
+{% if total > 0 %}
+{% for name, count in (languages | dictsort(by='value', reverse=true))[:6] %}
+      <p><strong>{{ name }}</strong> · {{ '%.1f' | format(count * 100 / total) }}%</p>
+{% endfor %}
+      <sub>Share of detected code bytes in public non-fork repositories.</sub>
+{% endif %}
+{% else %}
+      <p>Language data unavailable.</p>
+{% endif %}
     </td>
   </tr>
 </table>

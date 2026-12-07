@@ -11,6 +11,6 @@ I'm actively looking for software engineering, AI/ML, and full-stack development
 {% if has(profile.links.github) %}{% set _ = contact_links.append("[🐙 **GitHub**](" ~ profile.links.github ~ ")") %}{% endif %}
 {% if has(profile.links.leetcode) %}{% set _ = contact_links.append("[🧩 **LeetCode**](" ~ profile.links.leetcode ~ ")") %}{% endif %}
 {% if has(profile.links.resume_pdf) %}{% set _ = contact_links.append("[📄 **Resume**](" ~ profile.links.resume_pdf ~ ")") %}{% endif %}
-{{ contact_links | join(" &nbsp;&nbsp;•&nbsp;&nbsp; ") }}
+{{ contact_links | join(" • ") }}
 
 </div>

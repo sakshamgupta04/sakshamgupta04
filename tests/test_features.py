@@ -83,7 +83,7 @@ def test_write_step_summary(tmp_path: Path) -> None:
 
 
 
-def test_statistics_refresh_key_and_transparent_cards() -> None:
+def test_native_statistics_and_streak_card() -> None:
     profile = validate_profile_dict({
         "identity": {"name": "Saksham Gupta", "handle": "sakshamgupta04"},
         "features": {"stats_card": True},
@@ -95,6 +95,7 @@ def test_statistics_refresh_key_and_transparent_cards() -> None:
         dynamic_data={
             "fetched_at": "2026-11-20T12:45:00Z",
             "github_stats": {"public_repos": 10, "total_stars": 2},
+            "languages": {"Python": 750, "JavaScript": 250},
         },
     )
     assert "GitHub Statistics" in output
@@ -102,7 +103,15 @@ def test_statistics_refresh_key_and_transparent_cards() -> None:
     assert "theme=transparent" in output
     assert "timezone=Asia/Kolkata" in output
     assert "cache_seconds=3600" in output
-    assert "include_all_commits=false" in output
-    assert "include_all_commits=true" not in output
-    assert "cache_seconds=86400" in output
-    assert "rank_icon=default&amp;cache_seconds=86400" in output
+    assert "<strong>10</strong> public non-fork repositories" in output
+    assert "<strong>Python</strong> · 75.0%" in output
+    assert "github-readme-stats.vercel.app" not in output
+
+
+def test_contact_separators_are_not_double_escaped() -> None:
+    profile = validate_profile_dict({
+        "identity": {"name": "Saksham Gupta", "handle": "sakshamgupta04"},
+        "links": {"portfolio": "https://example.com", "github": "https://github.com/sakshamgupta04"},
+    })
+    output = render_readme(profile, Path("templates"), "README.md.j2")
+    assert "[🌐 **Portfolio**](https://example.com) • [🐙 **GitHub**]" in output
