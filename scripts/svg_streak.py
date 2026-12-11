@@ -140,8 +140,27 @@ def fetch_calendar(handle: str, today: date) -> dict[date, int]:
         return fetch_public_calendar(handle, today)
 
 
-def render_streak(stats, fetched, theme: str, stale: bool = False) -> str:
-    """Render three evenly spaced metrics with an isolated streak ring."""
+def streak_ranges(days: dict[date, int], today: date) -> list[str]:
+    active = sorted(day for day, count in days.items() if count > 0 and day <= today)
+    runs = []
+    for day in active:
+        if runs and day - runs[-1][1] == timedelta(days=1):
+            runs[-1] = (runs[-1][0], day)
+        else:
+            runs.append((day, day))
+
+    def fmt(pair):
+        if pair is None:
+            return "No active streak"
+        return f"{pair[0]:%b %d} – {pair[1]:%b %d, %Y}"
+
+    current = runs[-1] if runs and (today - runs[-1][1]).days <= 1 else None
+    longest = max(runs, key=lambda pair: (pair[1] - pair[0]).days, default=None)
+    return [fmt((today - timedelta(days=364), today)), fmt(current), fmt(longest)]
+
+
+def render_streak(stats, fetched, theme: str, stale: bool = False, ranges=None) -> str:
+    """Compact classic streak card with original theme colors."""
     dark = theme == "dark"
     ink = "#57D9D0" if dark else "#087E8B"
     blue = "#79A8FF" if dark else "#275DAD"
@@ -149,7 +168,7 @@ def render_streak(stats, fetched, theme: str, stale: bool = False) -> str:
     muted = "#9CA3AF" if dark else "#6B7280"
     border = "#30363D" if dark else "#D0D7DE"
     root = Element("svg", xmlns="http://www.w3.org/2000/svg", width="620",
-                   height="174", viewBox="0 0 620 174", role="img")
+                   height="170", viewBox="0 0 620 170", role="img")
     SubElement(root, "title").text = "GitHub contribution streak — last 365 days"
 
     def label(x, y, value, color, size, weight="400"):
@@ -157,27 +176,23 @@ def render_streak(stats, fetched, theme: str, stale: bool = False) -> str:
                    **{"font-family": "Verdana, sans-serif", "font-size": str(size),
                       "font-weight": weight, "text-anchor": "middle"}).text = str(value)
 
-    values = stats if stats is not None else ("—", "—", "—")
-    SubElement(root, "rect", x="1", y="1", width="618", height="172", rx="12",
+    SubElement(root, "rect", x="1", y="1", width="618", height="168", rx="5",
                fill="none", stroke=border)
     for x in (207, 413):
-        SubElement(root, "line", x1=str(x), y1="22", x2=str(x), y2="119",
-                   stroke=border)
-    SubElement(root, "circle", cx="310", cy="57", r="35", fill="none",
-               stroke=blue, **{"stroke-width": "2.5"})
-    for x, value, name in zip((104, 310, 516), values,
-                              ("Total Contributions", "Current Streak", "Longest Streak")):
+        SubElement(root, "line", x1=str(x), y1="24", x2=str(x), y2="143", stroke=border)
+    SubElement(root, "path", d="M 300 23 A 38 38 0 1 0 320 23",
+               fill="none", stroke=blue, **{"stroke-width": "3.5", "stroke-linecap": "round"})
+    SubElement(root, "path", d="M310 8 C320 18 320 23 316 28 C312 34 301 31 301 23 C301 18 305 16 305 13 C306 19 310 19 310 8 Z",
+               fill=purple)
+    values = stats if stats is not None else ("—", "—", "—")
+    details = ranges if ranges and len(ranges) == 3 else ("Last 365 days", "Consecutive days", "Consecutive days")
+    for x, value, name, detail in zip((104, 310, 516), values,
+                              ("Total Contributions", "Current Streak", "Longest Streak"), details):
         number = f"{value:,}" if isinstance(value, int) else value
-        size = 27 if x == 310 else 30
-        if len(str(number)) > 4:
-            size = 20 if x == 310 else 24
-        label(x, 66, number, purple if x == 310 else blue, size, "600")
-        label(x, 113, name, ink, 13, "500")
-    for x in (310, 516):
-        label(x, 130, "days" if stats is not None else "", muted, 10)
-    SubElement(root, "line", x1="18", y1="139", x2="602", y2="139", stroke=border)
-    label(310, 152, "Last 365 days · GitHub contribution calendar", muted, 10)
-    label(310, 165, ("Cached · " if stale else "Updated · ") + fetched
+        label(x, 69, number, purple if x == 310 else blue, 27 if len(str(number)) <= 4 else 20, "700")
+        label(x, 118, name, purple if x == 310 else ink, 14, "600")
+        label(x, 139, detail, muted, 10)
+    label(310, 158, ("Cached · " if stale else "Updated · ") + fetched
           if fetched else "Contribution data unavailable; awaiting refresh", muted, 9)
     return tostring(root, encoding="unicode")
 
@@ -185,15 +200,16 @@ def render_streak(stats, fetched, theme: str, stale: bool = False) -> str:
 def write_streak_svgs(handle: str, output_dir: Path, cache_path: Path, offline: bool) -> None:
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     cache = cache_path.with_name("streak_summary.json")
-    stats = fetched = None
+    stats = fetched = ranges = None
     stale = True
     if not offline:
         try:
             days = fetch_calendar(handle, today)
             stats = calculate(days, today)
+            ranges = streak_ranges(days, today)
             fetched = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
             cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.write_text(json.dumps({"handle": handle, "stats": stats, "fetched": fetched}) + "\n",
+            cache.write_text(json.dumps({"handle": handle, "stats": stats, "fetched": fetched, "ranges": ranges}) + "\n",
                              encoding="utf-8")
             stale = False
         except (requests.RequestException, ValueError, KeyError, TypeError, OSError):
@@ -205,9 +221,10 @@ def write_streak_svgs(handle: str, output_dir: Path, cache_path: Path, offline: 
                 type(n) is int and n >= 0 for n in data["stats"]
             ):
                 stats, fetched = data["stats"], data["fetched"]
+                ranges = data.get("ranges")
         except (ValueError, KeyError, TypeError, OSError):
             pass
     output_dir.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         (output_dir / f"stats-streak-{theme}.svg").write_text(
-            render_streak(stats, fetched, theme, stale), encoding="utf-8")
+            render_streak(stats, fetched, theme, stale, ranges), encoding="utf-8")
