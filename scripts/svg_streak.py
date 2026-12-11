@@ -141,28 +141,44 @@ def fetch_calendar(handle: str, today: date) -> dict[date, int]:
 
 
 def render_streak(stats, fetched, theme: str, stale: bool = False) -> str:
+    """Render three evenly spaced metrics with an isolated streak ring."""
     dark = theme == "dark"
     ink = "#57D9D0" if dark else "#087E8B"
     blue = "#79A8FF" if dark else "#275DAD"
     purple = "#C792EA" if dark else "#9B4DCA"
     muted = "#9CA3AF" if dark else "#6B7280"
+    border = "#30363D" if dark else "#D0D7DE"
     root = Element("svg", xmlns="http://www.w3.org/2000/svg", width="620",
-                   height="172", viewBox="0 0 620 172", role="img")
+                   height="174", viewBox="0 0 620 174", role="img")
     SubElement(root, "title").text = "GitHub contribution streak — last 365 days"
-    def label(x, y, value, color, size):
+
+    def label(x, y, value, color, size, weight="400"):
         SubElement(root, "text", x=str(x), y=str(y), fill=color,
                    **{"font-family": "Verdana, sans-serif", "font-size": str(size),
-                      "text-anchor": "middle"}).text = str(value)
+                      "font-weight": weight, "text-anchor": "middle"}).text = str(value)
+
     values = stats if stats is not None else ("—", "—", "—")
-    for x, value, name in zip((105, 310, 515), values,
+    SubElement(root, "rect", x="1", y="1", width="618", height="172", rx="12",
+               fill="none", stroke=border)
+    for x in (207, 413):
+        SubElement(root, "line", x1=str(x), y1="22", x2=str(x), y2="119",
+                   stroke=border)
+    SubElement(root, "circle", cx="310", cy="57", r="35", fill="none",
+               stroke=blue, **{"stroke-width": "2.5"})
+    for x, value, name in zip((104, 310, 516), values,
                               ("Total Contributions", "Current Streak", "Longest Streak")):
-        label(x, 84, value, purple if x == 310 else blue, 30)
-        label(x, 116, name, ink, 15)
-    SubElement(root, "circle", cx="310", cy="72", r="42", fill="none",
-               stroke=blue, **{"stroke-width": "3"})
-    label(310, 147, "Last 365 days · GitHub contribution calendar", muted, 11)
-    label(310, 162, ("Cached · " if stale else "Updated · ") + fetched
-          if fetched else "Contribution data unavailable; awaiting refresh", muted, 10)
+        number = f"{value:,}" if isinstance(value, int) else value
+        size = 27 if x == 310 else 30
+        if len(str(number)) > 4:
+            size = 20 if x == 310 else 24
+        label(x, 66, number, purple if x == 310 else blue, size, "600")
+        label(x, 113, name, ink, 13, "500")
+    for x in (310, 516):
+        label(x, 130, "days" if stats is not None else "", muted, 10)
+    SubElement(root, "line", x1="18", y1="139", x2="602", y2="139", stroke=border)
+    label(310, 152, "Last 365 days · GitHub contribution calendar", muted, 10)
+    label(310, 165, ("Cached · " if stale else "Updated · ") + fetched
+          if fetched else "Contribution data unavailable; awaiting refresh", muted, 9)
     return tostring(root, encoding="unicode")
 
 
