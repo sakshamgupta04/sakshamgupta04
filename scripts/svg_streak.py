@@ -194,8 +194,8 @@ def render_streak(stats, fetched, theme: str, stale: bool = False, ranges=None) 
         label(x, 69, number, purple if x == 310 else blue, 27 if len(str(number)) <= 4 else 20, "700")
         label(x, 118, name, purple if x == 310 else ink, 14, "600")
         label(x, 139, detail, muted, 9 if len(detail) > 25 else 10)
-    label(310, 158, ("Cached · " if stale else "Updated · ") + fetched
-          if fetched else "Contribution data unavailable; awaiting refresh", muted, 9)
+    if stale or not fetched:
+        label(310, 158, "Cached contribution data" if fetched else "Contribution data unavailable; awaiting refresh", muted, 9)
     return tostring(root, encoding="unicode")
 
 
