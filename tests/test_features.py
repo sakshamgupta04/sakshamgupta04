@@ -100,10 +100,9 @@ def test_native_statistics_and_streak_card() -> None:
         },
     )
     assert "GitHub Statistics" in output
-    assert "refresh=2026112012" in output
-    assert "theme=transparent" in output
-    assert "timezone=Asia/Kolkata" in output
-    assert "cache_seconds=3600" in output
+    assert "assets/stats-streak-dark.svg" in output
+    assert "assets/stats-streak-light.svg" in output
+    assert "streak-stats.demolab.com" not in output
     assert "assets/stats-overview-dark.svg" in output
     assert "assets/stats-languages-light.svg" in output
     assert "github-readme-stats.vercel.app" not in output

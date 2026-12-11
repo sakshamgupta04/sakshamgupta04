@@ -32,6 +32,7 @@ from scripts.schema import Profile, ProfileValidationError, validate_profile_dic
 from scripts.svg_certifications import write_certification_svgs
 from scripts.svg_hero import write_hero_svgs
 from scripts.svg_stats import write_stats_svgs
+from scripts.svg_streak import write_streak_svgs
 from scripts.svg_tech_stack import write_tech_stack_svgs
 
 MAX_README_BYTES = 100 * 1024  # 100 KB limit per project rules
@@ -170,6 +171,7 @@ def build(
     )
     enrich_external_feeds(profile, dynamic_data, offline=offline, cache_path=cache_path)
     write_stats_svgs(dynamic_data, assets_dir)
+    write_streak_svgs(profile.identity.handle, assets_dir, cache_path, offline)
 
     rendered = render_readme(
         profile=profile,

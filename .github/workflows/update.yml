@@ -2,14 +2,15 @@ name: Refresh Profile README
 
 on:
   schedule:
-    # Refresh every four hours; scheduled Actions can be delayed by GitHub.
-    - cron: '17 */4 * * *'
+    # Refresh every hour; scheduled Actions can be delayed by GitHub.
+    - cron: '17 * * *'
   workflow_dispatch:
   push:
     paths:
       - 'data/**'
       - 'templates/**'
       - 'scripts/**'
+      - '.github/workflows/update.yml'
 
 permissions:
   contents: write
@@ -56,6 +57,9 @@ jobs:
                   gh_out.write(f'snake={snake}\n')
           print(f'features.snake: {snake}')
           "
+
+      - name: Test contribution streak calculation
+        run: python -m pytest tests/test_svg_streak.py
 
       - name: Build Profile README
         env:
