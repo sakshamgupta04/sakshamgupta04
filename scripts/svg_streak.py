@@ -1,5 +1,7 @@
 """Render contribution streaks from GitHub's own contribution calendar."""
 from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
+import re
 from pathlib import Path
 from xml.etree.ElementTree import Element, SubElement, tostring
 from zoneinfo import ZoneInfo
@@ -25,7 +27,7 @@ def calculate(days: dict[date, int], today: date) -> tuple[int, int, int]:
     return sum(count for day, count in days.items() if day <= today), current, longest
 
 
-def fetch_calendar(handle: str, today: date) -> dict[date, int]:
+def fetch_graphql_calendar(handle: str, today: date) -> dict[date, int]:
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise ValueError("GitHub token unavailable")
@@ -58,9 +60,84 @@ def fetch_calendar(handle: str, today: date) -> dict[date, int]:
             if start <= day <= today:
                 days[day] = count
     # Refuse incomplete responses rather than presenting misleading zeroes.
-    if any(start + timedelta(days=i) not in days for i in range(365)):
+    if any(start + timedelta(days=i) not in days for i in range(364)):
         raise ValueError("Incomplete contribution calendar")
     return days
+
+
+class CalendarParser(HTMLParser):
+    """Read public contribution calendar cells and tooltip counts."""
+    def __init__(self):
+        super().__init__()
+        self.cells = {}
+        self.tooltips = {}
+        self.target = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("data-date") and attrs.get("id"):
+            self.cells[attrs["id"]] = attrs
+        if tag == "tool-tip" and attrs.get("for"):
+            self.target = attrs["for"]
+            self.parts = []
+
+    def handle_data(self, data):
+        if self.target:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "tool-tip" and self.target:
+            self.tooltips[self.target] = "".join(self.parts).strip()
+            self.target = None
+
+
+def parse_public_calendar(html: str, start: date, today: date) -> dict[date, int]:
+    parser = CalendarParser()
+    parser.feed(html)
+    days = {}
+    for key, attrs in parser.cells.items():
+        day = date.fromisoformat(attrs["data-date"])
+        if not start <= day <= today:
+            continue
+        raw = attrs.get("data-count")
+        tip = parser.tooltips.get(key, "")
+        match = re.search(r"\b([\d,]+)\s+contributions?\b", tip, re.I)
+        if raw is not None and raw.isdecimal():
+            count = int(raw)
+        elif match:
+            count = int(match.group(1).replace(",", ""))
+        elif re.search(r"\bno contributions?\b", tip, re.I):
+            count = 0
+        else:
+            continue
+        days[day] = count
+    return days
+
+
+def fetch_public_calendar(handle: str, today: date) -> dict[date, int]:
+    if not re.fullmatch(r"[A-Za-z0-9-]{1,39}", handle):
+        raise ValueError("Invalid GitHub login")
+    start = today - timedelta(days=364)
+    response = requests.get(
+        f"https://github.com/users/{handle}/contributions",
+        params={"from": start.isoformat(), "to": today.isoformat()},
+        headers={"Accept": "text/html", "User-Agent": "Profile-Streak-Calendar/1.0"},
+        timeout=20, allow_redirects=False,
+    )
+    response.raise_for_status()
+    days = parse_public_calendar(response.text, start, today)
+    # GitHub may not have published today's cell yet in the local timezone.
+    if any(start + timedelta(days=i) not in days for i in range(364)):
+        raise ValueError("Incomplete public contribution calendar")
+    return days
+
+
+def fetch_calendar(handle: str, today: date) -> dict[date, int]:
+    try:
+        return fetch_graphql_calendar(handle, today)
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        return fetch_public_calendar(handle, today)
 
 
 def render_streak(stats, fetched, theme: str, stale: bool = False) -> str:
@@ -81,7 +158,7 @@ def render_streak(stats, fetched, theme: str, stale: bool = False) -> str:
                               ("Total Contributions", "Current Streak", "Longest Streak")):
         label(x, 84, value, purple if x == 310 else blue, 30)
         label(x, 116, name, ink, 15)
-    SubElement(root, "circle", cx="310", cy="72", r="48", fill="none",
+    SubElement(root, "circle", cx="310", cy="72", r="42", fill="none",
                stroke=blue, **{"stroke-width": "3"})
     label(310, 147, "Last 365 days · GitHub contribution calendar", muted, 11)
     label(310, 162, ("Cached · " if stale else "Updated · ") + fetched

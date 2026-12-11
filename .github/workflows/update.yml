@@ -3,7 +3,7 @@ name: Refresh Profile README
 on:
   schedule:
     # Refresh every hour; scheduled Actions can be delayed by GitHub.
-    - cron: '17 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:
     paths:
