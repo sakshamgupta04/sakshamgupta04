@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-11T19:52:42Z",
+  "fetched_at": "2026-12-12T10:31:11Z",
   "languages": {
-    "Python": 739256,
+    "Python": 752244,
     "HTML": 79862,
     "CSS": 77329,
     "JavaScript": 238993,
@@ -10,7 +10,7 @@
     "Batchfile": 2155,
     "C++": 262664,
     "C": 98225,
-    "Jinja": 18640,
+    "Jinja": 17971,
     "Java": 1353,
     "Dockerfile": 1432
   },
@@ -18,6 +18,24 @@
     "sakshamgupta04/Youtube-Video-Summarizer": "2026-10-30"
   },
   "recent_activity": [
+    {
+      "description": "Pushed `06633e7` to `sakshamgupta04/sakshamgupta04` (`main`)",
+      "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/06633e7fe12d99750a38380a498ecd6fce0ae038",
+      "relative_time": "14h ago",
+      "absolute_time": "2026-12-11 19:39:54"
+    },
+    {
+      "description": "Pushed `a0b0de6` to `sakshamgupta04/sakshamgupta04` (`main`)",
+      "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/a0b0de63116473d117f3de39cc06aff4d3681cd0",
+      "relative_time": "14h ago",
+      "absolute_time": "2026-12-11 19:33:35"
+    },
+    {
+      "description": "Pushed `eddb255` to `sakshamgupta04/sakshamgupta04` (`main`)",
+      "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/eddb255263449350717166f278eb969498cfd250",
+      "relative_time": "15h ago",
+      "absolute_time": "2026-12-11 19:28:43"
+    },
     {
       "description": "Pushed `d425d70` to `sakshamgupta04/sakshamgupta04` (`design/local-statistics-cards`)",
       "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/d425d700aa48389541603cd01c3ca7e99692f865",
@@ -29,24 +47,6 @@
       "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/5dfdd6696ad37169f85ee902a3717f911943e249",
       "relative_time": "4d ago",
       "absolute_time": "2026-12-07 18:44:35"
-    },
-    {
-      "description": "Pushed `bda7426` to `sakshamgupta04/sakshamgupta04` (`fix/profile-stats-contact`)",
-      "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/bda74263bb73ef2d067d86018c84d8e87848ca58",
-      "relative_time": "4d ago",
-      "absolute_time": "2026-12-07 18:35:03"
-    },
-    {
-      "description": "Pushed `409cb34` to `sakshamgupta04/sakshamgupta04` (`main`)",
-      "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/409cb34e87cb2762088a20241a6f5f175a96f4db",
-      "relative_time": "4d ago",
-      "absolute_time": "2026-12-07 18:40:28"
-    },
-    {
-      "description": "Pushed `d817473` to `sakshamgupta04/sakshamgupta04` (`fix/profile-stats-contact`)",
-      "url": "https://github.com/sakshamgupta04/sakshamgupta04/commit/d8174731dd8a309f199b8b8100cda85eb1e5dfa5",
-      "relative_time": "4d ago",
-      "absolute_time": "2026-12-07 18:36:49"
     }
   ],
   "github_stats": {
